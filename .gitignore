@@ -1,0 +1,15 @@
+# 의존성
+node_modules/
+
+# 비밀값 (API 키, 세션 시크릿)
+.env
+
+# 실행 중 생성되는 데이터 (계정, 게임, 도전과제)
+db.json
+
+# 로그 / OS / 에디터
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
