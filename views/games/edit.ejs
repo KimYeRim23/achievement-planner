@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: '게임 수정' }) %>
+
+<h1>게임 수정</h1>
+
+<form action="/games/<%= game.id %>/edit" method="POST" class="form">
+  <label>
+    게임명
+    <input name="title" required maxlength="100" value="<%= game.title %>">
+  </label>
+
+  <label>
+    장르
+    <select name="genre" required>
+      <option value="액션" <%= game.genre === '액션' ? 'selected' : '' %>>액션</option>
+      <option value="어드벤처" <%= game.genre === '어드벤처' ? 'selected' : '' %>>어드벤처</option>
+      <option value="RPG" <%= game.genre === 'RPG' ? 'selected' : '' %>>RPG</option>
+      <option value="시뮬레이션" <%= game.genre === '시뮬레이션' ? 'selected' : '' %>>시뮬레이션</option>
+      <option value="전략" <%= game.genre === '전략' ? 'selected' : '' %>>전략</option>
+      <option value="퍼즐" <%= game.genre === '퍼즐' ? 'selected' : '' %>>퍼즐</option>
+      <option value="기타" <%= game.genre === '기타' ? 'selected' : '' %>>기타</option>
+    </select>
+  </label>
+
+  <label>
+    메모
+    <textarea name="memo" rows="6" required><%= game.memo %></textarea>
+  </label>
+
+  <label>
+    공개 설정
+    <select name="visibility" required>
+      <option value="private" <%= game.visibility === 'private' ? 'selected' : '' %>>비공개</option>
+      <option value="public" <%= game.visibility === 'public' ? 'selected' : '' %>>공개</option>
+    </select>
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="btn primary">수정 저장</button>
+    <a href="/games/<%= game.id %>" class="btn">취소</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

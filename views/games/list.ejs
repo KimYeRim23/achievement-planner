@@ -1,0 +1,63 @@
+<%- include('../partials/header', { title: '게임 목록' }) %>
+
+<div class="row-between">
+  <h1>내 게임 목록</h1>
+  <% if (currentUser) { %>
+    <a class="btn primary" href="/games/new">+ 게임 등록</a>
+  <% } else { %>
+    <a class="btn" href="/login">로그인 후 게임 등록</a>
+  <% } %>
+</div>
+
+<form class="filter-form" action="/games" method="GET">
+  <input
+    type="text"
+    name="q"
+    placeholder="게임명, 장르, 상태 검색"
+    value="<%= q || '' %>"
+  >
+
+  <select name="sort">
+    <option value="latest" <%= sort === 'latest' ? 'selected' : '' %>>최신순</option>
+    <option value="title" <%= sort === 'title' ? 'selected' : '' %>>게임명순</option>
+    <option value="genre" <%= sort === 'genre' ? 'selected' : '' %>>장르순</option>
+    <option value="status" <%= sort === 'status' ? 'selected' : '' %>>상태순</option>
+    <option value="achievementCount" <%= sort === 'achievementCount' ? 'selected' : '' %>>도전과제 많은순</option>
+  </select>
+
+  <button class="btn primary" type="submit">검색/정렬</button>
+  <a class="btn" href="/games">초기화</a>
+</form>
+
+<% if (games.length === 0) { %>
+  <% if (q) { %>
+    <p class="muted">검색 결과가 없습니다.</p>
+  <% } else { %>
+    <p class="muted">아직 등록된 게임이 없습니다. 첫 게임을 등록해 보세요.</p>
+  <% } %>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>게임명</th>
+        <th style="width:120px">장르</th>
+        <th style="width:100px">상태</th>
+        <th style="width:120px">공개 여부</th>
+        <th style="width:130px">등록일</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% games.forEach(g => { %>
+        <tr>
+          <td data-label="게임명"><a href="/games/<%= g.id %>"><%= g.title %></a></td>
+          <td data-label="장르"><%= g.genre %></td>
+          <td data-label="상태"><%= g.calculatedStatus %></td>
+          <td data-label="공개 여부"><%= g.visibility === 'public' ? '공개' : '비공개' %></td>
+          <td data-label="등록일"><%= new Date(g.createdAt).toLocaleString('ko-KR') %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

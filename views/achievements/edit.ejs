@@ -1,0 +1,46 @@
+<%- include('../partials/header', { title: '도전과제 수정' }) %>
+
+<h1>도전과제 수정</h1>
+<p class="muted">게임: <strong><%= game.title %></strong></p>
+
+<form action="/achievements/<%= achievement.id %>/edit" method="POST" class="form">
+  <label>
+    도전과제명
+    <input name="title" required maxlength="100" value="<%= achievement.title %>">
+  </label>
+
+  <label>
+    설명
+    <textarea name="description" rows="5" required><%= achievement.description %></textarea>
+  </label>
+
+  <label>
+    난이도
+    <select name="difficulty" required>
+      <option value="쉬움" <%= achievement.difficulty === '쉬움' ? 'selected' : '' %>>쉬움</option>
+      <option value="보통" <%= achievement.difficulty === '보통' ? 'selected' : '' %>>보통</option>
+      <option value="어려움" <%= achievement.difficulty === '어려움' ? 'selected' : '' %>>어려움</option>
+    </select>
+  </label>
+
+  <label>
+    진행 상태
+    <select name="progressStatus" required>
+      <option value="예정" <%= achievement.progressStatus === '예정' ? 'selected' : '' %>>예정</option>
+      <option value="진행 중" <%= achievement.progressStatus === '진행 중' ? 'selected' : '' %>>진행 중</option>
+      <option value="달성" <%= achievement.progressStatus === '달성' ? 'selected' : '' %>>달성</option>
+    </select>
+  </label>
+
+  <label>
+    목표일
+    <input type="date" name="targetDate" required value="<%= achievement.targetDate %>">
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="btn primary">수정 저장</button>
+    <a href="/games/<%= achievement.gameId %>" class="btn">취소</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,151 @@
+<%- include('partials/header', { title: '마이페이지' }) %>
+
+<h1>마이페이지</h1>
+
+<section class="card">
+  <h2>내 계정 정보</h2>
+  <p><strong>닉네임:</strong> <%= user.username %></p>
+  <p><strong>사용자 ID:</strong> <%= user.id %></p>
+</section>
+
+<section class="card">
+  <h2>내 도전과제 통계</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <strong><%= myGames.length %></strong>
+      <span>등록한 게임</span>
+    </div>
+
+    <div class="stat-card">
+      <strong><%= myAchievements.length %></strong>
+      <span>전체 도전과제</span>
+    </div>
+
+    <div class="stat-card">
+      <strong><%= completedAchievements.length %></strong>
+      <span>달성한 도전과제</span>
+    </div>
+
+    <div class="stat-card">
+      <strong><%= unfinishedAchievements.length %></strong>
+      <span>미완료 도전과제</span>
+    </div>
+
+    <div class="stat-card">
+      <strong><%= achievementRate %>%</strong>
+      <span>전체 달성률</span>
+    </div>
+
+    <div class="stat-card">
+      <strong><%= publicGames.length %></strong>
+      <span>공개 게임</span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>장르별 도전과제 달성률</h2>
+
+  <% if (!bestGenre) { %>
+    <p class="muted">아직 장르별 통계를 계산할 데이터가 없습니다.</p>
+  <% } else { %>
+    <p>
+      현재 가장 달성률이 높은 장르는
+      <strong><%= bestGenre.genre %></strong>입니다.
+      (<%= bestGenre.completed %>/<%= bestGenre.total %>, <%= bestGenre.rate %>%)
+    </p>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>장르</th>
+          <th style="width:120px">달성</th>
+          <th style="width:120px">전체</th>
+          <th style="width:120px">달성률</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% genreSummary.forEach(g => { %>
+          <tr>
+            <td data-label="장르"><%= g.genre %></td>
+            <td data-label="달성"><%= g.completed %></td>
+            <td data-label="전체"><%= g.total %></td>
+            <td data-label="달성률"><%= g.rate %>%</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h2>내 게임 목록</h2>
+    <a class="btn primary" href="/games/new">+ 게임 등록</a>
+  </div>
+
+  <% if (myGames.length === 0) { %>
+    <p class="muted">아직 등록한 게임이 없습니다.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>게임명</th>
+          <th style="width:120px">장르</th>
+          <th style="width:100px">공개 여부</th>
+          <th style="width:160px">등록일</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% myGames.forEach(g => { %>
+          <tr>
+            <td data-label="게임명"><a href="/games/<%= g.id %>"><%= g.title %></a></td>
+            <td data-label="장르"><%= g.genre || '미분류' %></td>
+            <td data-label="공개 여부"><%= g.visibility === 'public' ? '공개' : '비공개' %></td>
+            <td data-label="등록일"><%= new Date(g.createdAt).toLocaleString('ko-KR') %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<section class="card">
+  <h2>최근 도전과제</h2>
+
+  <% if (myAchievements.length === 0) { %>
+    <p class="muted">아직 등록한 도전과제가 없습니다.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>도전과제</th>
+          <th style="width:100px">난이도</th>
+          <th style="width:100px">상태</th>
+          <th style="width:130px">목표일</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% myAchievements.slice(-5).reverse().forEach(a => { %>
+          <tr>
+            <td data-label="도전과제">
+              <strong><%= a.title %></strong>
+              <p class="muted small-text"><%= a.description %></p>
+            </td>
+            <td data-label="난이도"><%= a.difficulty %></td>
+            <td data-label="상태"><%= a.progressStatus %></td>
+            <td data-label="목표일"><%= a.targetDate %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<div class="actions">
+  <a class="btn" href="/games">내 게임 목록</a>
+  <a class="btn" href="/users">이용자 목록</a>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Achievement Planner' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="/">🎮 Achievement Planner</a>
+    </div>
+    <nav class="menu">
+      <a href="/games">내 게임</a>
+      <a href="/users">이용자 목록</a>
+      <% if (currentUser) { %>
+        <span class="user">👤 <strong><%= currentUser.username %></strong> 님</span>
+        <a href="/mypage">마이페이지</a>
+        <a href="/steam/connect">Steam 연동</a>
+        <form action="/logout" method="POST" class="inline">
+          <button class="link-btn">로그아웃</button>
+        </form>
+      <% } else { %>
+        <a href="/login">로그인</a>
+        <a href="/signup">회원가입</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="container">

@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: '게임 등록' }) %>
+
+<h1>게임 등록</h1>
+
+<form action="/games" method="POST" class="form">
+  <label>
+    게임명
+    <input name="title" required maxlength="100">
+  </label>
+
+  <label>
+    장르
+    <select name="genre" required>
+      <option value="액션">액션</option>
+      <option value="어드벤처">어드벤처</option>
+      <option value="RPG">RPG</option>
+      <option value="시뮬레이션">시뮬레이션</option>
+      <option value="전략">전략</option>
+      <option value="퍼즐">퍼즐</option>
+      <option value="기타">기타</option>
+    </select>
+  </label>
+  
+  <label>
+    메모
+    <textarea name="memo" rows="6" required></textarea>
+  </label>
+
+  <label>
+  공개 설정
+  <select name="visibility" required>
+    <option value="private">비공개</option>
+    <option value="public">공개</option>
+  </select>
+</label>
+
+  <div class="actions">
+    <button type="submit" class="btn primary">저장</button>
+    <a href="/games" class="btn">취소</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

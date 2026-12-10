@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<section class="panel">
+  <h1>Steam 게임 선택</h1>
+  <p>가져올 게임을 하나 선택하세요. 선택한 게임의 도전과제가 Achievement Planner에 저장됩니다.</p>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+
+  <div class="game-grid">
+    <% games.forEach(game => { %>
+      <article class="game-card">
+        <h2><%= game.name %></h2>
+        <p>플레이 시간: <%= Math.floor((game.playtime_forever || 0) / 60) %>시간</p>
+
+        <form action="/steam/import" method="POST">
+          <input type="hidden" name="steamId" value="<%= steamId %>">
+          <input type="hidden" name="appid" value="<%= game.appid %>">
+          <input type="hidden" name="gameName" value="<%= game.name %>">
+          <button type="submit">이 게임 도전과제 가져오기</button>
+        </form>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,81 @@
+<%- include('../partials/header', { title: user.username + '님의 공개 도전과제' }) %>
+
+<div class="row-between">
+  <h1><%= user.username %>님의 공개 도전과제</h1>
+  <a class="btn" href="/users">이용자 목록</a>
+</div>
+
+<form class="filter-form" action="/users/<%= user.id %>" method="GET">
+  <input
+    type="text"
+    name="q"
+    placeholder="게임명, 장르, 상태, 도전과제명, 설명, 난이도, 목표일 검색"
+    value="<%= q || '' %>"
+  >
+
+  <select name="sort">
+    <option value="latest" <%= sort === 'latest' ? 'selected' : '' %>>최신순</option>
+    <option value="gameTitle" <%= sort === 'gameTitle' ? 'selected' : '' %>>게임명순</option>
+    <option value="genre" <%= sort === 'genre' ? 'selected' : '' %>>장르순</option>
+    <option value="gameStatus" <%= sort === 'gameStatus' ? 'selected' : '' %>>게임 상태순</option>
+    <option value="achievementCount" <%= sort === 'achievementCount' ? 'selected' : '' %>>도전과제 많은순</option>
+    <option value="achievementTitle" <%= sort === 'achievementTitle' ? 'selected' : '' %>>도전과제명순</option>
+    <option value="difficulty" <%= sort === 'difficulty' ? 'selected' : '' %>>난이도순</option>
+    <option value="progressStatus" <%= sort === 'progressStatus' ? 'selected' : '' %>>진행상태순</option>
+    <option value="targetDate" <%= sort === 'targetDate' ? 'selected' : '' %>>목표일순</option>
+  </select>
+
+  <button class="btn primary" type="submit">검색/정렬</button>
+  <a class="btn" href="/users/<%= user.id %>">초기화</a>
+</form>
+
+<% if (games.length === 0) { %>
+  <% if (q) { %>
+    <p class="muted">검색 결과가 없습니다.</p>
+  <% } else { %>
+    <p class="muted">공개된 게임과 도전과제가 없습니다.</p>
+  <% } %>
+<% } else { %>
+  <% games.forEach(g => { %>
+    <section class="card">
+      <h2><%= g.title %></h2>
+      <p class="meta">
+        <span>등록자: <%= g.authorName %></span>
+        <span>장르: <%= g.genre %></span>
+        <span>공개 여부: 공개</span>
+        <span>상태: <%= g.calculatedStatus %></span>
+      </p>
+      <p><%= g.memo %></p>
+
+      <% if (g.achievements.length === 0) { %>
+        <p class="muted">등록된 도전과제가 없습니다.</p>
+      <% } else { %>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>도전과제</th>
+              <th style="width:100px">난이도</th>
+              <th style="width:100px">상태</th>
+              <th style="width:130px">목표일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% g.achievements.forEach(a => { %>
+              <tr>
+                <td data-label="도전과제">
+                  <strong><%= a.title %></strong>
+                  <p class="muted small-text"><%= a.description %></p>
+                </td>
+                <td data-label="난이도"><%= a.difficulty %></td>
+                <td data-label="상태"><%= a.progressStatus %></td>
+                <td data-label="목표일"><%= a.targetDate %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  <% }) %>
+<% } %>
+
+<%- include('../partials/footer') %>

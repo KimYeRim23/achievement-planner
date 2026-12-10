@@ -1,0 +1,81 @@
+<%- include('partials/header', { title: '홈' }) %>
+
+<section class="hero landing-hero">
+  <p class="eyebrow">Steam Achievement Planner</p>
+
+  <h1>게임 도전과제 관리 서비스</h1>
+
+  <p class="lead">
+    게임별 도전과제를 등록하고, 달성 상태를 관리하며, 마이페이지에서 전체 달성률과 장르별 통계를 확인할 수 있습니다.
+  </p>
+
+  <% if (currentUser) { %>
+    <p class="welcome">안녕하세요, <strong><%= currentUser.username %></strong> 님.</p>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="/games/new">게임 등록</a>
+      <a class="btn" href="/games">내 게임 보기</a>
+      <a class="btn" href="/mypage">마이페이지</a>
+    </div>
+  <% } else { %>
+    <div class="hero-actions">
+      <a class="btn primary" href="/signup">회원가입</a>
+      <a class="btn" href="/login">로그인</a>
+    </div>
+  <% } %>
+</section>
+
+<section class="feature-grid">
+  <article class="feature-card">
+    <h2>개인 도전과제 관리</h2>
+    <p>사용자는 자신의 게임을 등록하고, 게임별 도전과제를 추가하여 진행 상태를 관리할 수 있습니다.</p>
+  </article>
+
+  <article class="feature-card">
+    <h2>공개/비공개 설정</h2>
+    <p>기본적으로 내 게임은 개인 관리용이며, 공개로 설정한 게임만 다른 이용자 페이지에서 확인할 수 있습니다.</p>
+  </article>
+
+  <article class="feature-card">
+    <h2>달성률 통계</h2>
+    <p>마이페이지에서 전체 도전과제 수, 달성한 도전과제 수, 전체 달성률, 장르별 달성률을 확인할 수 있습니다.</p>
+  </article>
+</section>
+
+<section class="flow-card">
+  <h2>서비스 이용 흐름</h2>
+
+  <div class="flow-steps">
+    <div>
+      <strong>1</strong>
+      <span>회원가입/로그인</span>
+    </div>
+    <div>
+      <strong>2</strong>
+      <span>게임 등록</span>
+    </div>
+    <div>
+      <strong>3</strong>
+      <span>도전과제 추가</span>
+    </div>
+    <div>
+      <strong>4</strong>
+      <span>달성 상태 관리</span>
+    </div>
+    <div>
+      <strong>5</strong>
+      <span>통계 확인</span>
+    </div>
+  </div>
+</section>
+
+<section class="tech-note">
+  <h2>구현 구조</h2>
+  <p>
+    이 프로젝트는 Express Router, express-session, lowdb, EJS 템플릿을 사용합니다.
+    데이터는 <code>users</code>, <code>games</code>, <code>achievements</code> 컬렉션으로 나누어 저장하며,
+    <code>gameId</code>를 통해 게임과 도전과제를 연결합니다.
+  </p>
+</section>
+
+<%- include('partials/footer') %>

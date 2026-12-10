@@ -1,0 +1,46 @@
+<%- include('../partials/header', { title: '회원가입' }) %>
+
+<section class="auth-page">
+  <h1>회원가입</h1>
+  <p class="muted">게임별 도전과제를 저장하고 진행 상태를 관리할 계정을 만드세요.</p>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form action="/signup" method="POST" class="form">
+    <label>
+      아이디
+      <input
+        name="username"
+        value="<%= form.username %>"
+        required
+        minlength="3"
+        maxlength="20"
+        autocomplete="username"
+        placeholder="3-20글자"
+      >
+    </label>
+
+    <label>
+      비밀번호
+      <input
+        type="password"
+        name="password"
+        required
+        minlength="4"
+        autocomplete="new-password"
+        placeholder="4글자 이상"
+      >
+    </label>
+
+    <button type="submit" class="btn primary">계정 만들기</button>
+  </form>
+
+  <p class="muted">
+    이미 계정이 있으신가요?
+    <a href="/login">로그인하기</a>
+  </p>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: '로그인' }) %>
+
+<section class="auth-page">
+  <h1>로그인</h1>
+  <p class="muted">저장한 게임과 도전과제를 관리하려면 로그인하세요.</p>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form action="/login" method="POST" class="form">
+    <label>
+      아이디
+      <input
+        name="username"
+        value="<%= form.username %>"
+        required
+        autocomplete="username"
+        placeholder="아이디 입력"
+      >
+    </label>
+
+    <label>
+      비밀번호
+      <input
+        type="password"
+        name="password"
+        required
+        autocomplete="current-password"
+        placeholder="비밀번호 입력"
+      >
+    </label>
+
+    <button type="submit" class="btn primary">로그인</button>
+  </form>
+
+  <p class="muted">
+    계정이 없으신가요?
+    <a href="/signup">회원가입하기</a>
+  </p>
+</section>
+
+<%- include('../partials/footer') %>

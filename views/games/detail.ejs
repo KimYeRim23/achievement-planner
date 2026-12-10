@@ -1,0 +1,80 @@
+<%- include('../partials/header', { title: game.title }) %>
+
+<article class="post-detail">
+  <h1><%= game.title %></h1>
+
+  <div class="meta">
+    <span>등록자: <strong><%= game.authorName %></strong></span>
+    <span>장르: <%= game.genre || '미분류' %></span>
+    <span>상태: <%= calculatedStatus %></span>
+    <span>공개 여부: <%= game.visibility === 'public' ? '공개' : '비공개' %></span>
+    <span><%= new Date(game.createdAt).toLocaleString('ko-KR') %></span>
+  </div>
+
+  <p class="content"><%= game.memo %></p>
+</article>
+
+<section>
+  <div class="row-between">
+    <h2>도전과제 목록</h2>
+    <% if (currentUser) { %>
+      <a class="btn primary" href="/achievements/new?gameId=<%= game.id %>">+ 도전과제 추가</a>
+    <% } %>
+  </div>
+
+  <% if (achievements.length === 0) { %>
+    <p class="muted">아직 등록된 도전과제가 없습니다.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>도전과제</th>
+          <th style="width:100px">난이도</th>
+          <th style="width:100px">상태</th>
+          <th style="width:130px">목표일</th>
+          <th style="width:220px">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% achievements.forEach(a => { %>
+          <tr>
+            <td data-label="도전과제">
+              <strong><%= a.title %></strong>
+              <p class="muted small-text"><%= a.description %></p>
+            </td>
+            <td data-label="난이도"><%= a.difficulty %></td>
+            <td data-label="상태"><%= a.progressStatus %></td>
+            <td data-label="목표일"><%= a.targetDate %></td>
+            <td data-label="관리">
+              <form action="/achievements/<%= a.id %>/toggle" method="POST" class="inline">
+                <button type="submit" class="btn small">
+                  <%= a.progressStatus === '달성' ? '진행 중' : '달성 처리' %>
+                </button>
+              </form>
+
+              <a class="btn small" href="/achievements/<%= a.id %>/edit">수정</a>
+
+              <form action="/achievements/<%= a.id %>/delete" method="POST" class="inline" data-confirm="정말 삭제하시겠습니까?">
+                <button type="submit" class="btn small danger">삭제</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<div class="actions">
+  <a class="btn" href="/games">← 목록으로</a>
+
+  <% if (currentUser && currentUser.id === game.authorId) { %>
+    <a class="btn" href="/games/<%= game.id %>/edit">수정</a>
+
+    <form action="/games/<%= game.id %>/delete" method="POST" class="inline" data-confirm="정말 삭제하시겠습니까?">
+      <button type="submit" class="btn danger">삭제</button>
+    </form>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

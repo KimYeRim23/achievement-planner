@@ -1,0 +1,48 @@
+<%- include('../partials/header', { title: '도전과제 추가' }) %>
+
+<h1>도전과제 추가</h1>
+<p class="muted">게임: <strong><%= game.title %></strong></p>
+
+<form action="/achievements" method="POST" class="form">
+  <input type="hidden" name="gameId" value="<%= game.id %>">
+
+  <label>
+    도전과제명
+    <input name="title" required maxlength="100">
+  </label>
+
+  <label>
+    설명
+    <textarea name="description" rows="5" required></textarea>
+  </label>
+
+  <label>
+    난이도
+    <select name="difficulty" required>
+      <option value="쉬움">쉬움</option>
+      <option value="보통">보통</option>
+      <option value="어려움">어려움</option>
+    </select>
+  </label>
+
+  <label>
+    진행 상태
+    <select name="progressStatus" required>
+      <option value="예정">예정</option>
+      <option value="진행 중">진행 중</option>
+      <option value="달성">달성</option>
+    </select>
+  </label>
+
+  <label>
+    목표일
+    <input type="date" name="targetDate" required>
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="btn primary">저장</button>
+    <a href="/games/<%= game.id %>" class="btn">취소</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>
